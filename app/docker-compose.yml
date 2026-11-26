@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    container_name: gestion-nosql
+    ports:
+      - "8010:8010"
+    # Inyecta las variables de .env en el contenedor en tiempo de ejecución
+    # (el archivo .env no se copia a la imagen por seguridad).
+    env_file:
+      - .env
+    restart: unless-stopped
